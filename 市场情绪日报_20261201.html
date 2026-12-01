@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股市场情绪日报 · 2026-12-01</title>
+<style>
+:root {
+  --bg: #0b0f19;
+  --panel: #111827;
+  --panel-2: #162033;
+  --border: #1f2937;
+  --text: #e5e7eb;
+  --text-dim: #9ca3af;
+  --up: #ef4444;
+  --down: #22c55e;
+  --neutral: #94a3b8;
+  --accent: #f59e0b;
+  --bar: #3b82f6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px; line-height: 1.45;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 18px 16px 40px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; }
+header h1 { margin: 0; font-size: 22px; letter-spacing: 0.5px; }
+header .subtitle { color: var(--text-dim); margin-top: 6px; font-size: 12px; }
+.overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+.card .label { color: var(--text-dim); font-size: 11px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.card .value { font-size: 22px; font-weight: 700; }
+.card .note { color: var(--text-dim); font-size: 11px; margin-top: 4px; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.neutral { color: var(--neutral); }
+.section { margin-top: 22px; }
+.section-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; padding-left: 10px; border-left: 3px solid var(--accent); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.svg-chart { width: 100%; height: auto; display: block; }
+.theme-bar { fill: var(--bar); }
+.theme-label { fill: var(--text); }
+.theme-count { fill: var(--text-dim); }
+.ind-up { fill: var(--up); opacity: 0.85; }
+.ind-down { fill: var(--down); opacity: 0.85; }
+.ind-name { fill: var(--text); }
+.ind-pct { font-weight: 600; }
+.ind-leader { fill: var(--text-dim); }
+.netbuy-bar { fill: var(--bar); }
+.dt-name { fill: var(--text); }
+.dt-amount { fill: var(--text-dim); }
+.dt-change { font-weight: 600; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--text-dim); font-weight: 600; text-align: right; background: var(--panel-2); position: sticky; top: 0; }
+tbody tr:hover { background: rgba(255,255,255,0.03); }
+td:first-child, th:first-child { text-align: left; padding-left: 10px; }
+.code { color: var(--text-dim); font-size: 11px; margin-left: 4px; }
+.reason { color: var(--text-dim); font-size: 11px; text-align: left; white-space: normal; max-width: 280px; line-height: 1.35; }
+.scroll { max-height: 520px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 11px; line-height: 1.6; }
+.footer strong { color: var(--text); }
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .container { padding: 12px 10px 28px; }
+  header h1 { font-size: 18px; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .overview { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .card { padding: 10px; }
+  .card .value { font-size: 18px; }
+  .section-title { font-size: 14px; }
+  table { font-size: 11px; min-width: 560px; }
+  th, td { padding: 6px 4px; }
+  .scroll { overflow-x: auto; max-height: none; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>A股市场情绪日报 · <span class="up">2026-12-01</span></h1>
+    <div class="subtitle">龙虎榜 + 题材热点 + 行业轮动 | 数据抓取时间 2026-12-01T22:01:06</div>
+  </header>
+
+  <div class="overview">
+    <div class="card">
+      <div class="label">龙虎榜上榜家数</div>
+      <div class="value">90<span style="font-size:13px;color:var(--text-dim)"> 家</span></div>
+      <div class="note">原始记录 104 条，去重后 90 家</div>
+    </div>
+    <div class="card">
+      <div class="label">龙虎榜净买入合计</div>
+      <div class="value up">¥46.87亿</div>
+      <div class="note">机构/游资上榜席位净额汇总</div>
+    </div>
+    <div class="card">
+      <div class="label">最热题材</div>
+      <div class="value">稀土永磁</div>
+      <div class="note">同花顺强势股中出现 8 只</div>
+    </div>
+    <div class="card">
+      <div class="label">领涨行业</div>
+      <div class="value up">金属新材料 +3.70%</div>
+      <div class="note">东财行业板块日涨幅第1</div>
+    </div>
+    <div class="card">
+      <div class="label">涨停/跌停（龙虎榜内）</div>
+      <div class="value"><span class="up">38</span> / <span class="down">16</span></div>
+      <div class="note">涨跌幅≥9.9% 统计</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="section">
+      <div class="section-title">题材热度 TOP12</div>
+      <div class="card">
+        <svg viewBox="0 0 520 376" class="svg-chart"><text x="10" y="38" class="theme-label" font-size="12">白酒</text><rect x="90" y="24" width="90.0" height="18" rx="3" class="theme-bar"/><text x="188.0" y="38" class="theme-count" font-size="12">2只</text><text x="10" y="66" class="theme-label" font-size="12">央企</text><rect x="90" y="52" width="90.0" height="18" rx="3" class="theme-bar"/><text x="188.0" y="66" class="theme-count" font-size="12">2只</text><text x="10" y="94" class="theme-label" font-size="12">回购完成</text><rect x="90" y="80" width="90.0" height="18" rx="3" class="theme-bar"/><text x="188.0" y="94" class="theme-count" font-size="12">2只</text><text x="10" y="122" class="theme-label" font-size="12">水电</text><rect x="90" y="108" width="90.0" height="18" rx="3" class="theme-bar"/><text x="188.0" y="122" class="theme-count" font-size="12">2只</text><text x="10" y="150" class="theme-label" font-size="12">华为昇腾</text><rect x="90" y="136" width="135.0" height="18" rx="3" class="theme-bar"/><text x="233.0" y="150" class="theme-count" font-size="12">3只</text><text x="10" y="178" class="theme-label" font-size="12">半导体设备</text><rect x="90" y="164" width="135.0" height="18" rx="3" class="theme-bar"/><text x="233.0" y="178" class="theme-count" font-size="12">3只</text><text x="10" y="206" class="theme-label" font-size="12">回购</text><rect x="90" y="192" width="180.0" height="18" rx="3" class="theme-bar"/><text x="278.0" y="206" class="theme-count" font-size="12">4只</text><text x="10" y="234" class="theme-label" font-size="12">国企改革</text><rect x="90" y="220" width="180.0" height="18" rx="3" class="theme-bar"/><text x="278.0" y="234" class="theme-count" font-size="12">4只</text><text x="10" y="262" class="theme-label" font-size="12">合成生物</text><rect x="90" y="248" width="225.0" height="18" rx="3" class="theme-bar"/><text x="323.0" y="262" class="theme-count" font-size="12">5只</text><text x="10" y="290" class="theme-label" font-size="12">机器人</text><rect x="90" y="276" width="225.0" height="18" rx="3" class="theme-bar"/><text x="323.0" y="290" class="theme-count" font-size="12">5只</text><text x="10" y="318" class="theme-label" font-size="12">人形机器人</text><rect x="90" y="304" width="270.0" height="18" rx="3" class="theme-bar"/><text x="368.0" y="318" class="theme-count" font-size="12">6只</text><text x="10" y="346" class="theme-label" font-size="12">稀土永磁</text><rect x="90" y="332" width="360.0" height="18" rx="3" class="theme-bar"/><text x="458.0" y="346" class="theme-count" font-size="12">8只</text></svg>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">领涨行业 TOP10</div>
+      <div class="card">
+        <svg viewBox="0 0 560 340" class="svg-chart"><text x="10" y="39" class="ind-name" font-size="12">1. 金属新材料</text><rect x="110" y="25" width="280.0" height="18" rx="3" class="ind-up"/><text x="398.0" y="39" class="ind-pct up" font-size="12">+3.70%</text><text x="420" y="39" class="ind-leader" font-size="11">龙头 中科磁业 +20.00%</text><text x="10" y="69" class="ind-name" font-size="12">2. 房地产服务</text><rect x="110" y="55" width="264.1" height="18" rx="3" class="ind-up"/><text x="382.1081081081081" y="69" class="ind-pct up" font-size="12">+3.49%</text><text x="420" y="69" class="ind-leader" font-size="11">龙头 新大正 +9.95%</text><text x="10" y="99" class="ind-name" font-size="12">3. 小金属</text><rect x="110" y="85" width="236.1" height="18" rx="3" class="ind-up"/><text x="354.1081081081081" y="99" class="ind-pct up" font-size="12">+3.12%</text><text x="420" y="99" class="ind-leader" font-size="11">龙头 中国稀土 +9.99%</text><text x="10" y="129" class="ind-name" font-size="12">4. 油气开采Ⅱ</text><rect x="110" y="115" width="153.6" height="18" rx="3" class="ind-up"/><text x="271.6216216216216" y="129" class="ind-pct up" font-size="12">+2.03%</text><text x="420" y="129" class="ind-leader" font-size="11">龙头 海南矿业 +0.56%</text><text x="10" y="159" class="ind-name" font-size="12">5. 焦炭Ⅱ</text><rect x="110" y="145" width="100.6" height="18" rx="3" class="ind-up"/><text x="218.64864864864865" y="159" class="ind-pct up" font-size="12">+1.33%</text><text x="420" y="159" class="ind-leader" font-size="11">龙头 陕西黑猫 +4.32%</text><text x="10" y="189" class="ind-name" font-size="12">6. 白酒Ⅱ</text><rect x="110" y="175" width="89.3" height="18" rx="3" class="ind-up"/><text x="207.2972972972973" y="189" class="ind-pct up" font-size="12">+1.18%</text><text x="420" y="189" class="ind-leader" font-size="11">龙头 皇台酒业 +9.99%</text><text x="10" y="219" class="ind-name" font-size="12">7. 医疗美容</text><rect x="110" y="205" width="78.7" height="18" rx="3" class="ind-up"/><text x="196.7027027027027" y="219" class="ind-pct up" font-size="12">+1.04%</text><text x="420" y="219" class="ind-leader" font-size="11">龙头 华熙生物 +2.94%</text><text x="10" y="249" class="ind-name" font-size="12">8. 能源金属</text><rect x="110" y="235" width="67.4" height="18" rx="3" class="ind-up"/><text x="185.35135135135135" y="249" class="ind-pct up" font-size="12">+0.89%</text><text x="420" y="249" class="ind-leader" font-size="11">龙头 寒锐钴业 +7.10%</text><text x="10" y="279" class="ind-name" font-size="12">9. 煤炭开采</text><rect x="110" y="265" width="62.1" height="18" rx="3" class="ind-up"/><text x="180.05405405405406" y="279" class="ind-pct up" font-size="12">+0.82%</text><text x="420" y="279" class="ind-leader" font-size="11">龙头 郑州煤电 +4.64%</text><text x="10" y="309" class="ind-name" font-size="12">10. 冶钢原料</text><rect x="110" y="295" width="50.7" height="18" rx="3" class="ind-up"/><text x="168.7027027027027" y="309" class="ind-pct up" font-size="12">+0.67%</text><text x="420" y="309" class="ind-leader" font-size="11">龙头 XD广东明 +3.06%</text></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="section">
+      <div class="section-title">领跌行业 TOP10</div>
+      <div class="card">
+        <svg viewBox="0 0 560 340" class="svg-chart"><text x="10" y="39" class="ind-name" font-size="12">100. 林业Ⅱ</text><rect x="110" y="25" width="280.0" height="18" rx="3" class="ind-down"/><text x="398.0" y="39" class="ind-pct down" font-size="12">-1.92%</text><text x="420" y="39" class="ind-leader" font-size="11">龙头 永安林业 0.00%</text><text x="10" y="69" class="ind-name" font-size="12">99. 体育Ⅱ</text><rect x="110" y="55" width="268.3" height="18" rx="3" class="ind-down"/><text x="386.33333333333337" y="69" class="ind-pct down" font-size="12">-1.84%</text><text x="420" y="69" class="ind-leader" font-size="11">龙头 久事动娱 -0.83%</text><text x="10" y="99" class="ind-name" font-size="12">98. 地面兵装Ⅱ</text><rect x="110" y="85" width="262.5" height="18" rx="3" class="ind-down"/><text x="380.50000000000006" y="99" class="ind-pct down" font-size="12">-1.80%</text><text x="420" y="99" class="ind-leader" font-size="11">龙头 天秦装备 0.00%</text><text x="10" y="129" class="ind-name" font-size="12">97. 饲料</text><rect x="110" y="115" width="256.7" height="18" rx="3" class="ind-down"/><text x="374.6666666666667" y="129" class="ind-pct down" font-size="12">-1.76%</text><text x="420" y="129" class="ind-leader" font-size="11">龙头 粤海饲料 +2.81%</text><text x="10" y="159" class="ind-name" font-size="12">96. 厨卫电器</text><rect x="110" y="145" width="249.4" height="18" rx="3" class="ind-down"/><text x="367.375" y="159" class="ind-pct down" font-size="12">-1.71%</text><text x="420" y="159" class="ind-leader" font-size="11">龙头 老板电器 +1.60%</text><text x="10" y="189" class="ind-name" font-size="12">95. 通信设备</text><rect x="110" y="175" width="245.0" height="18" rx="3" class="ind-down"/><text x="363.0" y="189" class="ind-pct down" font-size="12">-1.68%</text><text x="420" y="189" class="ind-leader" font-size="11">龙头 神宇股份 +20.00%</text><text x="10" y="219" class="ind-name" font-size="12">94. 其他电源设备Ⅱ</text><rect x="110" y="205" width="240.6" height="18" rx="3" class="ind-down"/><text x="358.625" y="219" class="ind-pct down" font-size="12">-1.65%</text><text x="420" y="219" class="ind-leader" font-size="11">龙头 动力源 +2.21%</text><text x="10" y="249" class="ind-name" font-size="12">93. 软件开发</text><rect x="110" y="235" width="239.2" height="18" rx="3" class="ind-down"/><text x="357.16666666666663" y="249" class="ind-pct down" font-size="12">-1.64%</text><text x="420" y="249" class="ind-leader" font-size="11">龙头 拓维信息 +10.01%</text><text x="10" y="279" class="ind-name" font-size="12">92. 通用设备</text><rect x="110" y="265" width="236.3" height="18" rx="3" class="ind-down"/><text x="354.25" y="279" class="ind-pct down" font-size="12">-1.62%</text><text x="420" y="279" class="ind-leader" font-size="11">龙头 宇晶股份 +10.00%</text><text x="10" y="309" class="ind-name" font-size="12">91. 专业连锁Ⅱ</text><rect x="110" y="295" width="224.6" height="18" rx="3" class="ind-down"/><text x="342.58333333333337" y="309" class="ind-pct down" font-size="12">-1.54%</text><text x="420" y="309" class="ind-leader" font-size="11">龙头 华致酒行 +5.87%</text></svg>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">龙虎榜净买入 TOP15</div>
+      <div class="card">
+        <svg viewBox="0 0 620 510" class="svg-chart"><text x="5" y="30" class="dt-name" font-size="12">东材科技 (601208)</text><rect x="130" y="15" width="94.7" height="18" rx="3" class="netbuy-bar"/><text x="232.66144017488648" y="30" class="dt-amount" font-size="12">¥1.67亿</text><text x="510" y="30" class="dt-change up" font-size="12">+3.47%</text><text x="5" y="62" class="dt-name" font-size="12">宏和科技 (603256)</text><rect x="130" y="47" width="102.4" height="18" rx="3" class="netbuy-bar"/><text x="240.38263950398584" y="62" class="dt-amount" font-size="12">¥1.81亿</text><text x="510" y="62" class="dt-change up" font-size="12">+3.41%</text><text x="5" y="94" class="dt-name" font-size="12">天源迪科 (300047)</text><rect x="130" y="79" width="110.0" height="18" rx="3" class="netbuy-bar"/><text x="247.97889301396452" y="94" class="dt-amount" font-size="12">¥1.95亿</text><text x="510" y="94" class="dt-change up" font-size="12">+5.75%</text><text x="5" y="126" class="dt-name" font-size="12">神宇股份 (300563)</text><rect x="130" y="111" width="112.5" height="18" rx="3" class="netbuy-bar"/><text x="250.45858696266703" y="126" class="dt-amount" font-size="12">¥1.99亿</text><text x="510" y="126" class="dt-change up" font-size="12">+20.00%</text><text x="5" y="158" class="dt-name" font-size="12">北特科技 (603009)</text><rect x="130" y="143" width="115.5" height="18" rx="3" class="netbuy-bar"/><text x="253.4748129581818" y="158" class="dt-amount" font-size="12">¥2.04亿</text><text x="510" y="158" class="dt-change up" font-size="12">+10.00%</text><text x="5" y="190" class="dt-name" font-size="12">金沃股份 (300984)</text><rect x="130" y="175" width="137.4" height="18" rx="3" class="netbuy-bar"/><text x="275.43757420424777" y="190" class="dt-amount" font-size="12">¥2.43亿</text><text x="510" y="190" class="dt-change up" font-size="12">+19.99%</text><text x="5" y="222" class="dt-name" font-size="12">先导基电 (600641)</text><rect x="130" y="207" width="140.4" height="18" rx="3" class="netbuy-bar"/><text x="278.35316510562916" y="222" class="dt-amount" font-size="12">¥2.48亿</text><text x="510" y="222" class="dt-change up" font-size="12">+9.99%</text><text x="5" y="254" class="dt-name" font-size="12">华正新材 (603186)</text><rect x="130" y="239" width="200.3" height="18" rx="3" class="netbuy-bar"/><text x="338.321504626576" y="254" class="dt-amount" font-size="12">¥3.54亿</text><text x="510" y="254" class="dt-change up" font-size="12">+10.00%</text><text x="5" y="286" class="dt-name" font-size="12">光洋股份 (002708)</text><rect x="130" y="271" width="233.1" height="18" rx="3" class="netbuy-bar"/><text x="371.0895350809415" y="286" class="dt-amount" font-size="12">¥4.12亿</text><text x="510" y="286" class="dt-change up" font-size="12">+7.00%</text><text x="5" y="318" class="dt-name" font-size="12">华胜天成 (600410)</text><rect x="130" y="303" width="239.5" height="18" rx="3" class="netbuy-bar"/><text x="377.4849518496881" y="318" class="dt-amount" font-size="12">¥4.24亿</text><text x="510" y="318" class="dt-change up" font-size="12">+3.52%</text><text x="5" y="350" class="dt-name" font-size="12">超声电子 (000823)</text><rect x="130" y="335" width="259.2" height="18" rx="3" class="netbuy-bar"/><text x="397.22639127075365" y="350" class="dt-amount" font-size="12">¥4.59亿</text><text x="510" y="350" class="dt-change up" font-size="12">+9.98%</text><text x="5" y="382" class="dt-name" font-size="12">莲花控股 (600186)</text><rect x="130" y="367" width="273.2" height="18" rx="3" class="netbuy-bar"/><text x="411.15078303149085" y="382" class="dt-amount" font-size="12">¥4.83亿</text><text x="510" y="382" class="dt-change up" font-size="12">+6.24%</text><text x="5" y="414" class="dt-name" font-size="12">长飞光纤 (601869)</text><rect x="130" y="399" width="339.4" height="18" rx="3" class="netbuy-bar"/><text x="477.43086519797225" y="414" class="dt-amount" font-size="12">¥6.00亿</text><text x="510" y="414" class="dt-change up" font-size="12">+5.55%</text><text x="5" y="446" class="dt-name" font-size="12">光迅科技 (002281)</text><rect x="130" y="431" width="359.7" height="18" rx="3" class="netbuy-bar"/><text x="497.6602152158755" y="446" class="dt-amount" font-size="12">¥6.36亿</text><text x="510" y="446" class="dt-change up" font-size="12">+10.00%</text><text x="5" y="478" class="dt-name" font-size="12">福晶科技 (002222)</text><rect x="130" y="463" width="360.0" height="18" rx="3" class="netbuy-bar"/><text x="498.0" y="478" class="dt-amount" font-size="12">¥6.37亿</text><text x="510" y="478" class="dt-change up" font-size="12">+7.09%</text></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">龙虎榜全榜单（按净买入降序）</div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>股票</th>
+            <th>代码</th>
+            <th>收盘价</th>
+            <th>涨跌幅</th>
+            <th>净买入额</th>
+            <th>换手率</th>
+            <th style="text-align:left">上榜原因</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>福晶科技</strong></td>
+            <td class="code">002222</td>
+            <td>55.90</td>
+            <td class="up">+7.09%</td>
+            <td class="up">¥6.37亿</td>
+            <td>11.15%</td>
+            <td class="reason">连续三个交易日内，涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>光迅科技</strong></td>
+            <td class="code">002281</td>
+            <td>105.34</td>
+            <td class="up">+10.00%</td>
+            <td class="up">¥6.36亿</td>
+            <td>7.48%</td>
+            <td class="reason">日涨幅偏离值达到7%的前5只证券；连续三个交易日内，涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>长飞光纤</strong></td>
+            <td class="code">601869</td>
+            <td>257.10</td>
+            <td class="up">+5.55%</td>
+            <td class="up">¥6.00亿</td>
+            <td>4.02%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>莲花控股</strong></td>
+            <td class="code">600186</td>
+            <td>11.23</td>
+            <td class="up">+6.24%</td>
+            <td class="up">¥4.83亿</td>
+            <td>25.73%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>超声电子</strong></td>
+            <td class="code">000823</td>
+            <td>24.24</td>
+            <td class="up">+9.98%</td>
+            <td class="up">¥4.59亿</td>
+            <td>36.18%</td>
+            <td class="reason">日涨幅偏离值达到7%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><strong>华胜天成</strong></td>
+            <td class="code">600410</td>
+            <td>23.80</td>
+            <td class="up">+3.52%</td>
+            <td class="up">¥4.24亿</td>
+            <td>43.92%</td>
+            <td class="reason">有价格涨跌幅限制的日换手率达到20%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><strong>光洋股份</strong></td>
+            <td class="code">002708</td>
+            <td>30.12</td>
+            <td class="up">+7.00%</td>
+            <td class="up">¥4.12亿</td>
+            <td>22.82%</td>
+            <td class="reason">连续三个交易日内，涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><strong>华正新材</strong></td>
+            <td class="code">603186</td>
+            <td>151.56</td>
+            <td class="up">+10.00%</td>
+            <td class="up">¥3.54亿</td>
+            <td>10.90%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td><strong>先导基电</strong></td>
+            <td class="code">600641</td>
+            <td>33.59</td>
+            <td class="up">+9.99%</td>
+            <td class="up">¥2.48亿</td>
+            <td>3.55%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><strong>金沃股份</strong></td>
+            <td class="code">300984</td>
+            <td>37.52</td>
+            <td class="up">+19.99%</td>
+            <td class="up">¥2.43亿</td>
+            <td>22.09%</td>
+            <td class="reason">日涨幅达到15%的前5只证券；连续三个交易日内，涨幅偏离值累计达到30%的证券</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td><strong>北特科技</strong></td>
+            <td class="code">603009</td>
+            <td>54.65</td>
+            <td class="up">+10.00%</td>
+            <td class="up">¥2.04亿</td>
+            <td>6.22%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td><strong>神宇股份</strong></td>
+            <td class="code">300563</td>
+            <td>24.60</td>
+            <td class="up">+20.00%</td>
+            <td class="up">¥1.99亿</td>
+            <td>19.20%</td>
+            <td class="reason">日涨幅达到15%的前5只证券；连续三个交易日内，涨幅偏离值累计达到30%的证券</td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td><strong>天源迪科</strong></td>
+            <td class="code">300047</td>
+            <td>11.04</td>
+            <td class="up">+5.75%</td>
+            <td class="up">¥1.95亿</td>
+            <td>35.02%</td>
+            <td class="reason">日换手率达到30%的前5只证券；连续三个交易日内，涨幅偏离值累计达到30%的证券</td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td><strong>宏和科技</strong></td>
+            <td class="code">603256</td>
+            <td>80.16</td>
+            <td class="up">+3.41%</td>
+            <td class="up">¥1.81亿</td>
+            <td>2.54%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td><strong>东材科技</strong></td>
+            <td class="code">601208</td>
+            <td>32.24</td>
+            <td class="up">+3.47%</td>
+            <td class="up">¥1.67亿</td>
+            <td>6.54%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>16</td>
+            <td><strong>钶锐锶</strong></td>
+            <td class="code">688827</td>
+            <td>116.88</td>
+            <td class="up">+12.16%</td>
+            <td class="up">¥1.67亿</td>
+            <td>64.33%</td>
+            <td class="reason">有价格涨跌幅限制的日换手率达到30%的前五只证券；有价格涨跌幅限制的连续3个交易日内收盘价格涨幅偏离值累计达到30%的证券</td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td><strong>福莱新材</strong></td>
+            <td class="code">605488</td>
+            <td>55.53</td>
+            <td class="down">-2.53%</td>
+            <td class="down">¥1.60亿</td>
+            <td>19.49%</td>
+            <td class="reason">有价格涨跌幅限制的日价格振幅达到15%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>18</td>
+            <td><strong>拓维信息</strong></td>
+            <td class="code">002261</td>
+            <td>27.91</td>
+            <td class="up">+10.01%</td>
+            <td class="up">¥1.57亿</td>
+            <td>6.22%</td>
+            <td class="reason">日涨幅偏离值达到7%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>19</td>
+            <td><strong>襄阳轴承</strong></td>
+            <td class="code">000678</td>
+            <td>19.33</td>
+            <td class="down">-9.25%</td>
+            <td class="down">¥1.22亿</td>
+            <td>25.93%</td>
+            <td class="reason">连续三个交易日内，跌幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>20</td>
+            <td><strong>通化金马</strong></td>
+            <td class="code">000766</td>
+            <td>12.72</td>
+            <td class="up">+10.03%</td>
+            <td class="up">¥1.21亿</td>
+            <td>0.63%</td>
+            <td class="reason">连续三个交易日内，涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>21</td>
+            <td><strong>三未信安</strong></td>
+            <td class="code">688489</td>
+            <td>31.80</td>
+            <td class="up">+17.95%</td>
+            <td class="up">¥1.20亿</td>
+            <td>13.09%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券；有价格涨跌幅限制的连续3个交易日内收盘价格涨幅偏离值累计达到30%的证券</td>
+          </tr>
+          <tr>
+            <td>22</td>
+            <td><strong>华懋科技</strong></td>
+            <td class="code">603306</td>
+            <td>47.93</td>
+            <td class="up">+10.01%</td>
+            <td class="up">¥9108万</td>
+            <td>6.61%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>23</td>
+            <td><strong>法本信息</strong></td>
+            <td class="code">300925</td>
+            <td>16.77</td>
+            <td class="up">+5.01%</td>
+            <td class="up">¥7184万</td>
+            <td>22.63%</td>
+            <td class="reason">连续三个交易日内，涨幅偏离值累计达到30%的证券</td>
+          </tr>
+          <tr>
+            <td>24</td>
+            <td><strong>兆丰股份</strong></td>
+            <td class="code">300695</td>
+            <td>68.80</td>
+            <td class="up">+9.21%</td>
+            <td class="up">¥5712万</td>
+            <td>7.08%</td>
+            <td class="reason">连续三个交易日内，涨幅偏离值累计达到30%的证券</td>
+          </tr>
+          <tr>
+            <td>25</td>
+            <td><strong>祥和实业</strong></td>
+            <td class="code">603500</td>
+            <td>11.53</td>
+            <td class="up">+10.02%</td>
+            <td class="up">¥4989万</td>
+            <td>4.23%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>26</td>
+            <td><strong>宁科生物</strong></td>
+            <td class="code">600165</td>
+            <td>3.05</td>
+            <td class="up">+10.11%</td>
+            <td class="up">¥4848万</td>
+            <td>1.58%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券；非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>27</td>
+            <td><strong>时空科技</strong></td>
+            <td class="code">605178</td>
+            <td>58.07</td>
+            <td class="up">+10.00%</td>
+            <td class="up">¥4635万</td>
+            <td>5.24%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>28</td>
+            <td><strong>天创股份</strong></td>
+            <td class="code">603608</td>
+            <td>17.91</td>
+            <td class="up">+10.01%</td>
+            <td class="up">¥4435万</td>
+            <td>0.37%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>29</td>
+            <td><strong>蔚蓝生物</strong></td>
+            <td class="code">603739</td>
+            <td>13.94</td>
+            <td class="up">+10.02%</td>
+            <td class="up">¥4303万</td>
+            <td>4.72%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>30</td>
+            <td><strong>飞亚达</strong></td>
+            <td class="code">000026</td>
+            <td>26.46</td>
+            <td class="up">+10.02%</td>
+            <td class="up">¥4264万</td>
+            <td>2.79%</td>
+            <td class="reason">连续三个交易日内，涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>31</td>
+            <td><strong>证通电子</strong></td>
+            <td class="code">002197</td>
+            <td>9.39</td>
+            <td class="up">+9.95%</td>
+            <td class="up">¥3913万</td>
+            <td>3.88%</td>
+            <td class="reason">连续三个交易日内，涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>32</td>
+            <td><strong>司南导航</strong></td>
+            <td class="code">688592</td>
+            <td>21.25</td>
+            <td class="up">+19.99%</td>
+            <td class="up">¥3825万</td>
+            <td>9.65%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>33</td>
+            <td><strong>京蓝科技</strong></td>
+            <td class="code">000711</td>
+            <td>4.86</td>
+            <td class="up">+9.95%</td>
+            <td class="up">¥3054万</td>
+            <td>15.04%</td>
+            <td class="reason">日涨幅偏离值达到7%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>34</td>
+            <td><strong>振华股份</strong></td>
+            <td class="code">603067</td>
+            <td>22.06</td>
+            <td class="up">+10.02%</td>
+            <td class="up">¥1959万</td>
+            <td>2.41%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>35</td>
+            <td><strong>吉大正元</strong></td>
+            <td class="code">003029</td>
+            <td>18.30</td>
+            <td class="up">+9.98%</td>
+            <td class="up">¥1865万</td>
+            <td>7.65%</td>
+            <td class="reason">连续三个交易日内，涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>36</td>
+            <td><strong>精测电子</strong></td>
+            <td class="code">300567</td>
+            <td>119.97</td>
+            <td class="down">-0.46%</td>
+            <td class="down">¥1770万</td>
+            <td>8.92%</td>
+            <td class="reason">连续三个交易日内，涨幅偏离值累计达到30%的证券</td>
+          </tr>
+          <tr>
+            <td>37</td>
+            <td><strong>三佳科技</strong></td>
+            <td class="code">600520</td>
+            <td>24.38</td>
+            <td class="up">+0.41%</td>
+            <td class="up">¥1719万</td>
+            <td>31.77%</td>
+            <td class="reason">有价格涨跌幅限制的日换手率达到20%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>38</td>
+            <td><strong>智明达</strong></td>
+            <td class="code">688636</td>
+            <td>22.50</td>
+            <td class="up">+3.83%</td>
+            <td class="up">¥1673万</td>
+            <td>18.83%</td>
+            <td class="reason">有价格涨跌幅限制的连续3个交易日内收盘价格涨幅偏离值累计达到30%的证券</td>
+          </tr>
+          <tr>
+            <td>39</td>
+            <td><strong>中科磁业</strong></td>
+            <td class="code">301141</td>
+            <td>38.10</td>
+            <td class="up">+20.00%</td>
+            <td class="up">¥1513万</td>
+            <td>11.02%</td>
+            <td class="reason">日涨幅达到15%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>40</td>
+            <td><strong>金海通</strong></td>
+            <td class="code">603061</td>
+            <td>230.71</td>
+            <td class="up">+10.00%</td>
+            <td class="up">¥1203万</td>
+            <td>8.37%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>41</td>
+            <td><strong>贝特利</strong></td>
+            <td class="code">301697</td>
+            <td>28.55</td>
+            <td class="down">-6.88%</td>
+            <td class="down">¥876万</td>
+            <td>34.39%</td>
+            <td class="reason">日换手率达到30%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>42</td>
+            <td><strong>汉鑫科技</strong></td>
+            <td class="code">920092</td>
+            <td>30.73</td>
+            <td class="down">-3.85%</td>
+            <td class="down">¥742万</td>
+            <td>29.98%</td>
+            <td class="reason">当日换手率达到20%的前5只股票</td>
+          </tr>
+          <tr>
+            <td>43</td>
+            <td><strong>*ST赛为</strong></td>
+            <td class="code">300044</td>
+            <td>2.24</td>
+            <td class="down">-20.00%</td>
+            <td class="down">¥501万</td>
+            <td>18.67%</td>
+            <td class="reason">日跌幅达到15%的前5只证券；连续三个交易日内，跌幅偏离值累计达到30%的证券</td>
+          </tr>
+          <tr>
+            <td>44</td>
+            <td><strong>*ST华幸</strong></td>
+            <td class="code">600340</td>
+            <td>1.18</td>
+            <td class="up">+10.28%</td>
+            <td class="up">¥495万</td>
+            <td>3.05%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>45</td>
+            <td><strong>中嘉博创</strong></td>
+            <td class="code">000889</td>
+            <td>4.89</td>
+            <td class="up">+3.38%</td>
+            <td class="up">¥206万</td>
+            <td>45.10%</td>
+            <td class="reason">日换手率达到20%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>46</td>
+            <td><strong>华晟智能</strong></td>
+            <td class="code">920067</td>
+            <td>28.00</td>
+            <td class="down">-9.33%</td>
+            <td class="down">¥198万</td>
+            <td>37.06%</td>
+            <td class="reason">当日换手率达到20%的前5只股票</td>
+          </tr>
+          <tr>
+            <td>47</td>
+            <td><strong>华远控股</strong></td>
+            <td class="code">600743</td>
+            <td>1.97</td>
+            <td class="up">+10.06%</td>
+            <td class="up">¥196万</td>
+            <td>3.64%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>48</td>
+            <td><strong>*ST亚士</strong></td>
+            <td class="code">603378</td>
+            <td>3.58</td>
+            <td class="up">+10.15%</td>
+            <td class="up">¥152万</td>
+            <td>1.13%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>49</td>
+            <td><strong>西磁科技</strong></td>
+            <td class="code">920061</td>
+            <td>18.84</td>
+            <td class="up">+27.13%</td>
+            <td class="up">¥82万</td>
+            <td>15.44%</td>
+            <td class="reason">当日收盘价涨幅达到20%的前5只股票</td>
+          </tr>
+          <tr>
+            <td>50</td>
+            <td><strong>ST洲际</strong></td>
+            <td class="code">600759</td>
+            <td>1.84</td>
+            <td class="up">+10.18%</td>
+            <td class="up">¥-34万</td>
+            <td>2.80%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格涨幅偏离值达到7%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>51</td>
+            <td><strong>*ST联翔</strong></td>
+            <td class="code">603272</td>
+            <td>13.17</td>
+            <td class="up">+10.03%</td>
+            <td class="up">¥-205万</td>
+            <td>4.30%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>52</td>
+            <td><strong>宇晶股份</strong></td>
+            <td class="code">002943</td>
+            <td>26.95</td>
+            <td class="up">+10.00%</td>
+            <td class="up">¥-214万</td>
+            <td>5.97%</td>
+            <td class="reason">连续三个交易日内，涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>53</td>
+            <td><strong>艾芬达</strong></td>
+            <td class="code">301575</td>
+            <td>32.29</td>
+            <td class="down">-13.57%</td>
+            <td class="down">¥-222万</td>
+            <td>34.40%</td>
+            <td class="reason">日换手率达到30%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>54</td>
+            <td><strong>华东重机</strong></td>
+            <td class="code">002685</td>
+            <td>7.43</td>
+            <td class="down">-10.05%</td>
+            <td class="down">¥-223万</td>
+            <td>23.13%</td>
+            <td class="reason">日跌幅偏离值达到7%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>55</td>
+            <td><strong>九菱科技</strong></td>
+            <td class="code">920505</td>
+            <td>28.28</td>
+            <td class="up">+29.96%</td>
+            <td class="up">¥-257万</td>
+            <td>12.26%</td>
+            <td class="reason">当日价格振幅达到30%的前5只股票；当日收盘价涨幅达到20%的前5只股票</td>
+          </tr>
+          <tr>
+            <td>56</td>
+            <td><strong>南方乳业</strong></td>
+            <td class="code">920196</td>
+            <td>16.06</td>
+            <td class="up">+1.20%</td>
+            <td class="up">¥-448万</td>
+            <td>27.72%</td>
+            <td class="reason">当日换手率达到20%的前5只股票</td>
+          </tr>
+          <tr>
+            <td>57</td>
+            <td><strong>凯达重工</strong></td>
+            <td class="code">920025</td>
+            <td>9.42</td>
+            <td class="down">-6.36%</td>
+            <td class="down">¥-519万</td>
+            <td>40.67%</td>
+            <td class="reason">当日换手率达到20%的前5只股票</td>
+          </tr>
+          <tr>
+            <td>58</td>
+            <td><strong>大地熊</strong></td>
+            <td class="code">688077</td>
+            <td>24.58</td>
+            <td class="up">+17.38%</td>
+            <td class="up">¥-669万</td>
+            <td>6.81%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格涨幅达到15%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>59</td>
+            <td><strong>灵动股份</strong></td>
+            <td class="code">603955</td>
+            <td>33.57</td>
+            <td class="up">+8.29%</td>
+            <td class="up">¥-853万</td>
+            <td>12.57%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>60</td>
+            <td><strong>京东方B</strong></td>
+            <td class="code">200725</td>
+            <td>4.12</td>
+            <td class="down">-10.04%</td>
+            <td class="down">¥-977万</td>
+            <td>1.11%</td>
+            <td class="reason">日跌幅偏离值达到7%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>61</td>
+            <td><strong>奔朗新材</strong></td>
+            <td class="code">920807</td>
+            <td>8.85</td>
+            <td class="up">+19.43%</td>
+            <td class="up">¥-1027万</td>
+            <td>10.01%</td>
+            <td class="reason">当日价格振幅达到30%的前5只股票</td>
+          </tr>
+          <tr>
+            <td>62</td>
+            <td><strong>金新农</strong></td>
+            <td class="code">002548</td>
+            <td>4.73</td>
+            <td class="down">-9.90%</td>
+            <td class="down">¥-1364万</td>
+            <td>15.31%</td>
+            <td class="reason">连续三个交易日内，跌幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>63</td>
+            <td><strong>华升股份</strong></td>
+            <td class="code">600156</td>
+            <td>9.51</td>
+            <td class="down">-10.03%</td>
+            <td class="down">¥-1512万</td>
+            <td>13.66%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>64</td>
+            <td><strong>菊乐股份</strong></td>
+            <td class="code">920309</td>
+            <td>36.45</td>
+            <td class="down">-3.32%</td>
+            <td class="down">¥-1746万</td>
+            <td>33.61%</td>
+            <td class="reason">当日换手率达到20%的前5只股票</td>
+          </tr>
+          <tr>
+            <td>65</td>
+            <td><strong>天目药业</strong></td>
+            <td class="code">600671</td>
+            <td>12.84</td>
+            <td class="down">-10.02%</td>
+            <td class="down">¥-1983万</td>
+            <td>11.23%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>66</td>
+            <td><strong>北纬科技</strong></td>
+            <td class="code">002148</td>
+            <td>9.92</td>
+            <td class="down">-9.98%</td>
+            <td class="down">¥-2333万</td>
+            <td>26.58%</td>
+            <td class="reason">日跌幅偏离值达到7%的前5只证券；连续三个交易日内，跌幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>67</td>
+            <td><strong>腾景科技</strong></td>
+            <td class="code">688195</td>
+            <td>126.06</td>
+            <td class="up">+2.65%</td>
+            <td class="up">¥-2532万</td>
+            <td>10.86%</td>
+            <td class="reason">有价格涨跌幅限制的连续3个交易日内收盘价格涨幅偏离值累计达到30%的证券</td>
+          </tr>
+          <tr>
+            <td>68</td>
+            <td><strong>顺景科技</strong></td>
+            <td class="code">603007</td>
+            <td>4.20</td>
+            <td class="up">+7.42%</td>
+            <td class="up">¥-2892万</td>
+            <td>18.48%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>69</td>
+            <td><strong>中稀有色</strong></td>
+            <td class="code">600259</td>
+            <td>58.52</td>
+            <td class="up">+10.00%</td>
+            <td class="up">¥-3360万</td>
+            <td>6.73%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>70</td>
+            <td><strong>天圣制药</strong></td>
+            <td class="code">002872</td>
+            <td>9.29</td>
+            <td class="down">-1.69%</td>
+            <td class="down">¥-3976万</td>
+            <td>51.47%</td>
+            <td class="reason">日换手率达到20%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>71</td>
+            <td><strong>创源股份</strong></td>
+            <td class="code">300703</td>
+            <td>16.32</td>
+            <td class="down">-16.44%</td>
+            <td class="down">¥-4724万</td>
+            <td>25.58%</td>
+            <td class="reason">日跌幅达到15%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>72</td>
+            <td><strong>利君股份</strong></td>
+            <td class="code">002651</td>
+            <td>9.13</td>
+            <td class="down">-9.96%</td>
+            <td class="down">¥-4891万</td>
+            <td>15.95%</td>
+            <td class="reason">日跌幅偏离值达到7%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>73</td>
+            <td><strong>金健米业</strong></td>
+            <td class="code">600127</td>
+            <td>9.63</td>
+            <td class="down">-0.72%</td>
+            <td class="down">¥-5775万</td>
+            <td>33.70%</td>
+            <td class="reason">有价格涨跌幅限制的日换手率达到20%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>74</td>
+            <td><strong>银河磁体</strong></td>
+            <td class="code">300127</td>
+            <td>23.96</td>
+            <td class="up">+19.26%</td>
+            <td class="up">¥-5825万</td>
+            <td>8.80%</td>
+            <td class="reason">日涨幅达到15%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>75</td>
+            <td><strong>青山纸业</strong></td>
+            <td class="code">600103</td>
+            <td>3.77</td>
+            <td class="down">-10.02%</td>
+            <td class="down">¥-6067万</td>
+            <td>18.31%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>76</td>
+            <td><strong>万向德农</strong></td>
+            <td class="code">600371</td>
+            <td>12.65</td>
+            <td class="up">+3.01%</td>
+            <td class="up">¥-6238万</td>
+            <td>30.99%</td>
+            <td class="reason">有价格涨跌幅限制的日换手率达到20%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>77</td>
+            <td><strong>龙江交通</strong></td>
+            <td class="code">601188</td>
+            <td>3.83</td>
+            <td class="down">-10.09%</td>
+            <td class="down">¥-7336万</td>
+            <td>15.22%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>78</td>
+            <td><strong>好当家</strong></td>
+            <td class="code">600467</td>
+            <td>3.76</td>
+            <td class="down">-10.05%</td>
+            <td class="down">¥-7724万</td>
+            <td>23.82%</td>
+            <td class="reason">有价格涨跌幅限制的日收盘价格跌幅偏离值达到7%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>79</td>
+            <td><strong>中国稀土</strong></td>
+            <td class="code">000831</td>
+            <td>43.49</td>
+            <td class="up">+9.99%</td>
+            <td class="up">¥-8279万</td>
+            <td>5.49%</td>
+            <td class="reason">日涨幅偏离值达到7%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>80</td>
+            <td><strong>凡拓数创</strong></td>
+            <td class="code">301313</td>
+            <td>88.36</td>
+            <td class="down">-8.06%</td>
+            <td class="down">¥-8498万</td>
+            <td>45.96%</td>
+            <td class="reason">日换手率达到30%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>81</td>
+            <td><strong>博迁新材</strong></td>
+            <td class="code">605376</td>
+            <td>74.42</td>
+            <td class="up">+4.60%</td>
+            <td class="up">¥-8634万</td>
+            <td>10.13%</td>
+            <td class="reason">非S证券连续三个交易日内收盘价格涨幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>82</td>
+            <td><strong>丝路视觉</strong></td>
+            <td class="code">300556</td>
+            <td>22.06</td>
+            <td class="down">-12.32%</td>
+            <td class="down">¥-9046万</td>
+            <td>38.61%</td>
+            <td class="reason">日换手率达到30%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>83</td>
+            <td><strong>荣联科技</strong></td>
+            <td class="code">002642</td>
+            <td>10.41</td>
+            <td class="up">+3.27%</td>
+            <td class="up">¥-9501万</td>
+            <td>37.00%</td>
+            <td class="reason">日换手率达到20%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>84</td>
+            <td><strong>中电鑫龙</strong></td>
+            <td class="code">002298</td>
+            <td>7.90</td>
+            <td class="down">-7.49%</td>
+            <td class="down">¥-1.06亿</td>
+            <td>20.26%</td>
+            <td class="reason">日振幅值达到15%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>85</td>
+            <td><strong>金螳螂</strong></td>
+            <td class="code">002081</td>
+            <td>5.41</td>
+            <td class="up">+2.08%</td>
+            <td class="up">¥-1.18亿</td>
+            <td>21.63%</td>
+            <td class="reason">日振幅值达到15%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>86</td>
+            <td><strong>文投控股</strong></td>
+            <td class="code">600715</td>
+            <td>2.75</td>
+            <td class="down">-9.24%</td>
+            <td class="down">¥-1.19亿</td>
+            <td>27.16%</td>
+            <td class="reason">有价格涨跌幅限制的日价格振幅达到15%的前五只证券；有价格涨跌幅限制的日换手率达到20%的前五只证券</td>
+          </tr>
+          <tr>
+            <td>87</td>
+            <td><strong>九阳股份</strong></td>
+            <td class="code">002242</td>
+            <td>41.73</td>
+            <td class="down">-10.01%</td>
+            <td class="down">¥-1.40亿</td>
+            <td>8.67%</td>
+            <td class="reason">日跌幅偏离值达到7%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>88</td>
+            <td><strong>东方海洋</strong></td>
+            <td class="code">002086</td>
+            <td>4.25</td>
+            <td class="down">-6.39%</td>
+            <td class="down">¥-1.90亿</td>
+            <td>39.12%</td>
+            <td class="reason">日振幅值达到15%的前5只证券；日换手率达到20%的前5只证券；连续三个交易日内，跌幅偏离值累计达到20%的证券</td>
+          </tr>
+          <tr>
+            <td>89</td>
+            <td><strong>中京电子</strong></td>
+            <td class="code">002579</td>
+            <td>20.70</td>
+            <td class="down">-3.27%</td>
+            <td class="down">¥-2.42亿</td>
+            <td>36.95%</td>
+            <td class="reason">日换手率达到20%的前5只证券</td>
+          </tr>
+          <tr>
+            <td>90</td>
+            <td><strong>冰山冷热</strong></td>
+            <td class="code">000530</td>
+            <td>14.38</td>
+            <td class="down">-10.01%</td>
+            <td class="down">¥-2.44亿</td>
+            <td>21.75%</td>
+            <td class="reason">日跌幅偏离值达到7%的前5只证券；连续三个交易日内，跌幅偏离值累计达到20%的证券</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>数据来源：</strong><br>
+    · 龙虎榜数据：东方财富 Choice 数据 / 东方财富数据中心龙虎榜 API（reportName=RPT_DAILYBILLBOARD_DETAILSNEW），统计交易日 2026-12-01 全部上榜记录；<br>
+    · 题材归因：同花顺「强势股」接口（10jqka）reason 标签，按「+」拆分后做词频统计；<br>
+    · 行业板块：东方财富 push2delay 行业板块行情接口（fs=m:90+s:4），含行业涨跌幅、上涨/下跌家数、领涨股；<br>
+    · 金额单位：人民币，龙虎榜按「万元」原始口径展示，≥1亿自动转换为「亿元」；涨跌幅按 A 股惯例：红涨绿跌。<br>
+    <div style="margin-top:6px">本报告仅供复盘参考，不构成投资建议。</div>
+  </div>
+</div>
+</body>
+</html>

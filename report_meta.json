@@ -1,11 +1,11 @@
 {
-  "trade_date": "2026-11-30",
-  "stock_count": 85,
-  "total_net_buy_wan": 513524.7,
-  "top_theme": "人形机器人",
-  "top_theme_count": 40,
-  "top_industry": "半导体",
-  "top_industry_pct": 7.6,
-  "html_path": "/Users/zhiqiu/WorkBuddy/2026-08-12-11-38-00/dist/市场情绪日报_20261130.html",
-  "html_filename": "市场情绪日报_20261130.html"
+  "trade_date": "2026-12-01",
+  "stock_count": 90,
+  "total_net_buy_wan": 468680.8,
+  "top_theme": "稀土永磁",
+  "top_theme_count": 8,
+  "top_industry": "金属新材料",
+  "top_industry_pct": 3.7,
+  "html_path": "/Users/zhiqiu/WorkBuddy/2026-08-12-11-38-00/dist/市场情绪日报_20261201.html",
+  "html_filename": "市场情绪日报_20261201.html"
 }
