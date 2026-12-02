@@ -1,11 +1,11 @@
 {
-  "trade_date": "2026-12-01",
-  "stock_count": 90,
-  "total_net_buy_wan": 468680.8,
-  "top_theme": "稀土永磁",
-  "top_theme_count": 8,
-  "top_industry": "金属新材料",
-  "top_industry_pct": 3.7,
-  "html_path": "/Users/zhiqiu/WorkBuddy/2026-08-12-11-38-00/dist/市场情绪日报_20261201.html",
-  "html_filename": "市场情绪日报_20261201.html"
+  "trade_date": "2026-12-02",
+  "stock_count": 74,
+  "total_net_buy_wan": 159065.6,
+  "top_theme": "华为昇腾",
+  "top_theme_count": 13,
+  "top_industry": "IT服务Ⅱ",
+  "top_industry_pct": 4.75,
+  "html_path": "/Users/zhiqiu/WorkBuddy/2026-08-12-11-38-00/dist/市场情绪日报_20261202.html",
+  "html_filename": "市场情绪日报_20261202.html"
 }
