@@ -1,11 +1,11 @@
 {
-  "trade_date": "2026-12-04",
-  "stock_count": 76,
-  "total_net_buy_wan": 262737.7,
-  "top_theme": "量子科技",
-  "top_theme_count": 6,
-  "top_industry": "白酒Ⅱ",
-  "top_industry_pct": 2.13,
-  "html_path": "/Users/zhiqiu/WorkBuddy/2026-08-12-11-38-00/dist/市场情绪日报_20261204.html",
-  "html_filename": "市场情绪日报_20261204.html"
+  "trade_date": "2026-12-07",
+  "stock_count": 73,
+  "total_net_buy_wan": 64460.0,
+  "top_theme": "国企改革",
+  "top_theme_count": 4,
+  "top_industry": "非白酒",
+  "top_industry_pct": 5.23,
+  "html_path": "/Users/zhiqiu/WorkBuddy/2026-08-12-11-38-00/dist/市场情绪日报_20261207.html",
+  "html_filename": "市场情绪日报_20261207.html"
 }
