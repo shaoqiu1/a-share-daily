@@ -1,11 +1,11 @@
 {
-  "trade_date": "2026-12-23",
-  "stock_count": 60,
-  "total_net_buy_wan": 225197.7,
-  "top_theme": "算力租赁",
-  "top_theme_count": 2,
-  "top_industry": "渔业",
-  "top_industry_pct": 1.53,
-  "html_path": "/Users/zhiqiu/WorkBuddy/2026-08-12-11-38-00/dist/市场情绪日报_20261223.html",
-  "html_filename": "市场情绪日报_20261223.html"
+  "trade_date": "2026-12-25",
+  "stock_count": 72,
+  "total_net_buy_wan": -44154.4,
+  "top_theme": "AI安全",
+  "top_theme_count": 3,
+  "top_industry": "保险Ⅱ",
+  "top_industry_pct": 1.93,
+  "html_path": "/Users/zhiqiu/WorkBuddy/2026-08-12-11-38-00/dist/市场情绪日报_20261225.html",
+  "html_filename": "市场情绪日报_20261225.html"
 }
